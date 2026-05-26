@@ -41,7 +41,7 @@ export default function Home() {
       label: "Artisanal Feast",
       title: "Carrara Marble Dining Sets",
       subtitle: "Elegant circular white marble tops, velvet-tufted brass chairs, and walnut sideboards to host in style.",
-      image: "https://images.unsplash.com/photo-1617806118233-18e1db207f62?auto=format&fit=crop&q=80&w=1200",
+      image: "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&q=80&w=1200",
       cta: "Explore Dining"
     }
   ];
@@ -321,7 +321,7 @@ export default function Home() {
               </div>
             </div>
             <div className={styles.categoryCard}>
-              <img src="https://images.unsplash.com/photo-1617806118233-18e1db207f62?auto=format&fit=crop&q=80&w=600" alt="Dining Room" className={styles.categoryCardImg} />
+              <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&q=80&w=600" alt="Dining Room" className={styles.categoryCardImg} />
               <div className={styles.categoryOverlay}>
                 <h3 className={styles.categoryTitle}>Dining Room</h3>
                 <span className={styles.categoryCount}>14 Products</span>

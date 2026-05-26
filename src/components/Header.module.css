@@ -243,6 +243,7 @@
   top: 0;
   right: 0;
   bottom: 0;
+  height: 100dvh; /* Dynamic viewport height to prevent mobile toolbar clipping */
   width: 100%;
   max-width: 420px;
   background-color: var(--bg-primary);
@@ -259,6 +260,7 @@
   justify-content: space-between;
   padding: 1.5rem;
   border-bottom: 1px solid var(--border-primary);
+  flex-shrink: 0; /* Guarantees header never squashes on low-height screens */
 }
 
 .drawerTitle {
@@ -396,6 +398,7 @@
   padding: 1.5rem;
   border-top: 1px solid var(--border-primary);
   background-color: var(--bg-secondary);
+  flex-shrink: 0; /* Guarantees footer checkout card never squashes on mobile screens */
 }
 
 .summaryRow {
@@ -447,3 +450,263 @@
 .checkoutBtn:hover {
   background-color: var(--accent-forest-hover);
 }
+
+/* --- RESPONSIVE STYLE ADJUSTMENTS FOR HEADER --- */
+.hamburgerBtn {
+  display: none;
+}
+
+.mobileSearchBtn {
+  display: none;
+}
+
+.searchCloseBtn {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .hamburgerBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    transition: background-color var(--transition-fast);
+  }
+
+  .hamburgerBtn:hover {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+
+  .mobileSearchBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    transition: background-color var(--transition-fast);
+  }
+
+  .mobileSearchBtn:hover {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .searchArea {
+    display: none;
+  }
+
+  .whatsappBtn {
+    display: none;
+  }
+
+  .headerInner {
+    height: 64px;
+    gap: 0.75rem;
+  }
+
+  .logoTitle {
+    font-size: 1.25rem;
+  }
+
+  .logoSub {
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+  }
+
+  .actions {
+    gap: 0.5rem;
+  }
+
+  /* Mobile Search Overlay Open */
+  .searchAreaMobileOpen {
+    display: block !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-width: 100%;
+    background-color: var(--bg-primary);
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--border-primary);
+    box-shadow: var(--shadow-md);
+    z-index: 150;
+    animation: slideUpMobile 0.25s var(--transition-fast) forwards;
+  }
+
+  .searchAreaMobileOpen .searchInput {
+    padding-right: 3rem;
+  }
+
+  .searchCloseBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--text-tertiary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .searchCloseBtn:hover {
+    color: var(--text-primary);
+  }
+
+  .searchAreaMobileOpen .searchResults {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 1.25rem;
+    right: 1.25rem;
+  }
+}
+
+/* MOBILE NAV DRAWER */
+.mobileNavOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(28, 26, 25, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  animation: fadeInMobile 0.3s forwards;
+}
+
+.mobileNavDrawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 80%;
+  max-width: 320px;
+  background-color: var(--bg-primary);
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  z-index: 201;
+  padding: 1.5rem;
+  animation: slideRightMobile 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mobileNavHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.mobileNavCloseBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  background-color: var(--bg-secondary);
+  transition: all var(--transition-fast);
+}
+
+.mobileNavCloseBtn:hover {
+  background-color: var(--border-primary);
+  color: var(--text-primary);
+}
+
+.mobileNavLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.mobileNavLink {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--bg-secondary);
+  transition: color var(--transition-fast);
+}
+
+.mobileNavLink:hover {
+  color: var(--accent-bronze);
+}
+
+.mobileNavDivider {
+  height: 1px;
+  background-color: var(--border-primary);
+  margin: 1rem 0;
+}
+
+.mobileWhatsappBtn {
+  background-color: var(--accent-forest-light);
+  color: var(--accent-forest);
+  border: 1px solid var(--accent-forest);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: all var(--transition-fast);
+}
+
+.mobileWhatsappBtn:hover {
+  background-color: var(--accent-forest);
+  color: var(--bg-primary);
+}
+
+/* DRAWER MOBILE PADDING OVERRIDES */
+@media (max-width: 480px) {
+  .drawerHeader, .drawerContent, .drawerFooter {
+    padding: 1rem;
+  }
+  
+  .cartItem {
+    gap: 12px;
+  }
+  
+  .cartItemImg {
+    width: 64px;
+    height: 64px;
+  }
+
+  .emiOffer {
+    padding: 6px 10px;
+    font-size: 0.7rem;
+  }
+}
+
+/* KEYFRAMES FOR MOBILE TRANSITIONS */
+@keyframes slideRightMobile {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideUpMobile {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeInMobile {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
