@@ -1512,3 +1512,384 @@
   color: var(--text-secondary);
   line-height: 1.5;
 }
+
+/* --- RESPONSIVE MOBILE MEDIA QUERIES FOR MAIN SECTIONS --- */
+@media (max-width: 767px) {
+  /* Hero Slider */
+  .hero {
+    height: 480px;
+  }
+
+  .heroTitle {
+    font-size: 2.1rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .heroSubtitle {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 1.75rem;
+  }
+
+  .heroActions {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* Trust Strip */
+  .trustStrip {
+    padding: 1.25rem 0;
+  }
+
+  .trustGrid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.25rem 1rem;
+  }
+
+  .trustCard {
+    gap: 8px;
+    align-items: center;
+  }
+
+  .trustTitle {
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .trustDesc {
+    display: none; /* Keep layout clean and highly visual */
+  }
+
+  /* Categories Showcase */
+  .categoryGrid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem;
+  }
+
+  .categoryCard {
+    height: 180px;
+  }
+
+  .categoryOverlay {
+    padding: 1rem;
+  }
+
+  .categoryTitle {
+    font-size: 1.1rem;
+  }
+
+  .categoryCount {
+    font-size: 0.65rem;
+  }
+
+  /* Horizontal swipeable tabs menu */
+  .tabs {
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 0 4px 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+
+  .tab {
+    font-size: 1rem;
+    padding: 0.5rem 0;
+    flex-shrink: 0;
+  }
+
+  /* Horizontal swipeable pill filter menu */
+  .filterWrap {
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    gap: 8px;
+    margin-bottom: 2rem;
+    padding: 0 4px 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .filterWrap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filterBtn {
+    font-size: 0.72rem;
+    padding: 0.4rem 1rem;
+    flex-shrink: 0;
+  }
+
+  /* 2-Column Product Grid display on mobile */
+  .productsGrid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem;
+  }
+
+  .productImgArea {
+    padding-bottom: 80%;
+  }
+
+  .productBadge {
+    font-size: 0.58rem;
+    padding: 0.15rem 0.4rem;
+    top: 8px;
+    left: 8px;
+  }
+
+  .wishlistBtn {
+    width: 28px;
+    height: 28px;
+    top: 8px;
+    right: 8px;
+  }
+
+  .wishlistBtn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .productDetails {
+    padding: 0.75rem;
+    gap: 4px;
+  }
+
+  .productMeta {
+    margin-bottom: 0.2rem;
+  }
+
+  .productCat {
+    font-size: 0.62rem;
+  }
+
+  .productRating {
+    font-size: 0.62rem;
+    gap: 2px;
+  }
+
+  .productName {
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.3;
+    height: 2.6em; /* Limit height to 2 lines to preserve grid vertical alignment */
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .priceRow {
+    align-items: center;
+    gap: 4px;
+  }
+
+  .price {
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .originalPrice {
+    font-size: 0.72rem;
+  }
+
+  .emiText {
+    font-size: 0.65rem;
+    margin: 1px 0;
+  }
+
+  .scarcityText {
+    font-size: 0.62rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .addBtn {
+    padding: 0.5rem;
+    font-size: 0.7rem;
+    border-radius: var(--radius-sm);
+    gap: 4px;
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .addBtn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* Nordic Lookbook */
+  .lookbookImg {
+    height: 340px;
+  }
+
+  .bundleCard {
+    padding: 1.5rem;
+  }
+
+  .bundleTitle {
+    font-size: 1.4rem;
+  }
+
+  .bundleDesc {
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .bundlePrice {
+    font-size: 1.4rem;
+  }
+
+  .bundlePriceBox span {
+    font-size: 0.9rem;
+  }
+
+  .bundleSavings {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.4rem;
+  }
+
+  .bundleBtn {
+    padding: 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  /* Objection Busters & EMI Widget */
+  .emiFeatTitle {
+    font-size: 0.85rem;
+  }
+
+  .emiFeatDesc {
+    font-size: 0.75rem;
+  }
+
+  .emiCalcCard {
+    padding: 1.5rem;
+  }
+
+  .calcTitle {
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .resultVal {
+    font-size: 1.5rem;
+  }
+
+  /* Rental Benefits Section */
+  .benefitsBanner {
+    padding: 2rem 1.25rem;
+    margin-bottom: 3rem;
+  }
+
+  .benefitsBannerGrid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.5rem 1rem;
+  }
+
+  .benefitItem {
+    gap: 4px;
+  }
+
+  .benefitTitle {
+    font-size: 0.95rem;
+  }
+
+  .benefitDesc {
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  /* Reviews Slider */
+  .reviewsSlider {
+    height: 320px; /* Dynamic padding height to accommodate long reviews wrapping */
+  }
+
+  .reviewQuote {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    margin-bottom: 1.25rem;
+    padding: 0 10px;
+  }
+
+  /* Urgency Flash Countdown Banner */
+  .countdownBanner {
+    padding: 2.25rem 1.25rem;
+  }
+
+  .countdownTitle {
+    font-size: 1.6rem;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+  }
+
+  .countdownGrid {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .countdownBox {
+    width: 64px;
+    height: 64px;
+  }
+
+  .countdownVal {
+    font-size: 1.4rem;
+  }
+
+  .countdownUnit {
+    font-size: 0.6rem;
+  }
+
+  /* FAQs */
+  .faqHeader {
+    font-size: 0.95rem;
+  }
+
+  .faqContent {
+    font-size: 0.82rem;
+  }
+
+  .faqItemActive .faqContent {
+    max-height: 250px;
+  }
+
+  /* Footer */
+  .footerWrap {
+    padding: 3.5rem 0 2rem;
+  }
+
+  .footerGrid {
+    gap: 2.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .footerCol {
+    gap: 0.75rem;
+  }
+
+  .newsletterForm {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .newsletterBtn {
+    width: 100%;
+    padding: 0.75rem;
+  }
+
+  .footerBottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+  }
+}
+
